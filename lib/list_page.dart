@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_global_repository_example/bloc/data_update_bloc/data_update_bloc.dart';
+import 'package:flutter_global_repository_example/bloc/data_update_bloc/data_update_state.dart';
 import 'package:flutter_global_repository_example/data_repository.dart';
 import 'package:flutter_global_repository_example/injection.dart';
-import 'package:flutter_global_repository_example/item_model.dart';
 import 'package:flutter_global_repository_example/router/app_router.dart';
 
 class ListPage extends StatefulWidget {
@@ -14,11 +14,6 @@ class ListPage extends StatefulWidget {
 }
 
 class _ListPageState extends State<ListPage> {
-  List<ItemModel> items = [
-    ItemModel(id: '1', name: 'Item 1'),
-    ItemModel(id: '2', name: 'Item 2'),
-    ItemModel(id: '3', name: 'Item 3'),
-  ];
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -27,19 +22,30 @@ class _ListPageState extends State<ListPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text('List Page'),
-          Expanded(
-            child: ListView.builder(
-              itemCount: items.length,
-              itemBuilder: (context, index) {
-                final item = items[index];
-                return ListTile(
-                  title: Text(item.name),
-                  onTap: () {
-                    DetailRoute(id: item.id).goRelative(context);
+          BlocBuilder<DataUpdateBloc, DataUpdateState>(
+            builder: (context, state) {
+              if (state is! DataUpdateSuccess) {
+                return const Center(child: CircularProgressIndicator());
+              }
+
+              debugPrint('**************ListPage: DataUpdateSuccess state received with data: ${state.data}');
+
+              final items = state.data;
+              return Expanded(
+                child: ListView.builder(
+                  itemCount: items.length,
+                  itemBuilder: (context, index) {
+                    final item = items[index];
+                    return ListTile(
+                      title: Text(item.name),
+                      onTap: () {
+                        DetailRoute(id: item.id).goRelative(context);
+                      },
+                    );
                   },
-                );
-              },
-            ),
+                ),
+              );
+            },
           ),
         ],
       ),

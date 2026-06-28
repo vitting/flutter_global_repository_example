@@ -12,9 +12,9 @@ class FetchDataUpdateEvent extends DataUpdateEvent {
 }
 
 class RepositoryDataUpdateEvent extends DataUpdateEvent {
-  final ItemModel itemToUpdate;
-  const RepositoryDataUpdateEvent(this.itemToUpdate);
+  final String idToUpdate;
+  const RepositoryDataUpdateEvent(this.idToUpdate);
 
   @override
-  List<Object> get props => [itemToUpdate];
+  List<Object> get props => [idToUpdate];
 }

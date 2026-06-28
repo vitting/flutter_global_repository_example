@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_global_repository_example/bloc/data_update_bloc/data_update_state.dart';
 import 'package:flutter_global_repository_example/data_repository.dart';
@@ -23,13 +24,22 @@ class DataUpdateBloc extends Bloc<DataUpdateEvent, DataUpdateState> {
       emit(DataUpdateSuccess(items));
     });
     on<RepositoryDataUpdateEvent>((event, emit) {
-      // emit(DataUpdateSuccess(event.itemToUpdate));
+      if (state is DataUpdateSuccess) {
+        final currentState = state as DataUpdateSuccess;
+        final updatedData = currentState.data.map((item) {
+          if (item.id == event.idToUpdate) {
+            return ItemModel(id: item.id, name: 'Updated ${item.name}');
+          }
+          return item;
+        }).toList();
+        debugPrint('***********DataUpdateBloc: Updating data for item ${event.idToUpdate}');
+        emit(DataUpdateSuccess(updatedData));
+      }
     });
 
-    // START MED AT LYTTE: Forbind Bloc'en til din repository-stream med det samme
     _streamSubscription = _repository.dataStream.listen((nyData) {
-      // Hver gang streamen ændrer sig, sender vi et internt event
-      // add(RepositoryDataUpdateEvent(nyData));
+      debugPrint('***********DataUpdateBloc: Received new data from repository: $nyData');
+      add(RepositoryDataUpdateEvent(nyData));
     });
   }
 
