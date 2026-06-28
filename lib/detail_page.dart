@@ -7,7 +7,7 @@ class DetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.green,
+      color: Colors.yellow,
       child: Center(child: Text('Detail Page for item $id')),
     );
   }

@@ -28,7 +28,7 @@ class ContentShellRoute extends ShellRouteData {
   }
 }
 
-class ListRoute extends GoRouteData with _$ListRoute {
+class ListRoute extends GoRouteData with $ListRoute {
   const ListRoute();
 
   @override
@@ -37,7 +37,7 @@ class ListRoute extends GoRouteData with _$ListRoute {
   }
 }
 
-class DetailRoute extends RelativeGoRouteData with _$DetailRoute {
+class DetailRoute extends RelativeGoRouteData with $DetailRoute {
   final String id;
   const DetailRoute({required this.id});
 

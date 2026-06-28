@@ -14,12 +14,11 @@ RouteBase get $contentShellRoute => ShellRouteData.$route(
   routes: [
     GoRouteData.$route(
       path: '/list',
-      factory: _$ListRoute._fromState,
+      factory: $ListRoute._fromState,
       routes: [
         RelativeGoRouteData.$route(
           path: ':id',
-
-          factory: _$DetailRoute._fromState,
+          factory: $DetailRoute._fromState,
         ),
       ],
     ),
@@ -31,7 +30,7 @@ extension $ContentShellRouteExtension on ContentShellRoute {
       const ContentShellRoute();
 }
 
-mixin _$ListRoute on GoRouteData {
+mixin $ListRoute on GoRouteData {
   static ListRoute _fromState(GoRouterState state) => const ListRoute();
 
   @override
@@ -51,7 +50,7 @@ mixin _$ListRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin _$DetailRoute on RelativeGoRouteData {
+mixin $DetailRoute on RelativeGoRouteData {
   static DetailRoute _fromState(GoRouterState state) =>
       DetailRoute(id: state.pathParameters['id']!);
 
