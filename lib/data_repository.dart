@@ -1,7 +1,7 @@
-import 'package:rxdart/rxdart.dart';
+import 'dart:async';
 
 class DataRepository {
-  final BehaviorSubject<String> _dataStreamController = BehaviorSubject<String>();
+  final StreamController<String> _dataStreamController = StreamController<String>.broadcast();
 
   Stream<String> get dataStream => _dataStreamController.stream;
 
@@ -9,7 +9,6 @@ class DataRepository {
     _dataStreamController.add(newData);
   }
 
-  // Husk at rydde op, hvis appen lukker ned
   void dispose() {
     _dataStreamController.close();
   }
