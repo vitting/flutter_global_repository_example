@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_global_repository_example/home.dart';
+import 'package:flutter_global_repository_example/router/app_router.dart';
+import 'package:flutter_web_plugins/flutter_web_plugins.dart';
 
 void main() {
+  usePathUrlStrategy();
   runApp(const MainApp());
 }
 
@@ -10,6 +12,6 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(home: Home());
+    return MaterialApp.router(routerConfig: appRouter);
   }
 }

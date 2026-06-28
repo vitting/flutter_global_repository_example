@@ -1,6 +1,6 @@
 name: flutter_global_repository_example
 description: "A new Flutter project."
-publish_to: 'none'
+publish_to: "none"
 version: 0.1.0+1
 
 environment:
@@ -9,11 +9,17 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  go_router: ^16.0.0
+
+  flutter_web_plugins:
+    sdk: flutter
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  build_runner: ^2.5.4
+  go_router_builder: ^3.0.1
 
 flutter:
   uses-material-design: true
